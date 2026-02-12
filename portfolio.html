@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Periyasamy M | Professional Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #4CAF50;
+      --secondary-color: #222;
+      --accent-color: #FF6B6B;
+      --bg-color: #f9f9f9;
+      --card-bg: #fff;
+      --text-color: #333;
+      --radius: 10px;
+      --transition-speed: 0.3s;
+    }
+
+    body.dark {
+      --bg-color: #121212;
+      --card-bg: #1e1e1e;
+      --text-color: #eee;
+      --secondary-color: #111;
+    }
+
+    * { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: background var(--transition-speed), color var(--transition-speed);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--secondary-color);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 10px 0;
+    }
+
+    nav a {
+      color: white;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: var(--radius);
+      transition: background var(--transition-speed);
+      text-decoration: none;
+    }
+
+    nav a.active, nav a:hover {
+      background: var(--accent-color);
+      text-decoration: none;
+    }
+
+    header {
+      background: var(--primary-color);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+      position: relative;
+    }
+
+    header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+
+    header .hero-btn {
+      background: var(--accent-color);
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      border-radius: var(--radius);
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform var(--transition-speed);
+    }
+
+    header .hero-btn:hover {
+      transform: scale(1.05);
+    }
+
+    #dark-mode-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--accent-color);
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform var(--transition-speed);
+    }
+
+    #dark-mode-toggle:hover {
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.2rem;
+      margin-bottom: 25px;
+      border-bottom: 4px solid var(--primary-color);
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    /* Animated Counter */
+    .counter {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .counter-number {
+      font-size: 3rem;
+      color: var(--primary-color);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Skill Bars */
+    .skills-container {
+      margin-top: 30px;
+    }
+
+    .skill {
+      margin-bottom: 20px;
+    }
+
+    .skill-name {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .skill-bar {
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 20px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      width: 0;
+      background: var(--primary-color);
+      transition: width 2s ease-in-out;
+    }
+
+    /* Projects */
+    .projects-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: var(--radius);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .project-card img {
+      width: 100%;
+      border-radius: var(--radius);
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .project-card .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-card:hover .overlay {
+      opacity: 1;
+    }
+
+    .overlay h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .overlay p {
+      font-size: 1rem;
+    }
+
+    /* Cards for Education, Certifications, Strengths */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Contact */
+    #contact a {
+      color: var(--accent-color);
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    #contact a:hover {
+      color: var(--primary-color);
+    }
+
+    footer {
+      background: var(--secondary-color);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Responsive */
+    @media(max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      section h2 {
+        font-size: 1.7rem;
+      }
+
+      nav a {
+        padding: 8px 10px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Periyasamy M</h1>
+  <p>Developer | BSc Computer Science | Tiruchirappalli, Tamil Nadu, India</p>
+  <button class="hero-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Me</button>
+  <button id="dark-mode-toggle">🌙 Dark Mode</button>
+</header>
+
+<nav id="navbar">
+  <a href="#about">About Me</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#education">Education</a>
+  <a href="#strengths">Strengths</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <section id="about">
+    <h2>Professional Summary</h2>
+    <p>BSc Computer Science graduate with a strong foundation in both front-end and
+    back-end development. Skilled in HTML5, CSS3, Bootstrap, JQuery, C#, SQL and
+    ASP.NET Core MVC with hands-on experience in building responsive and userfriendly web applications. Proficient in SQL for performing CRUD operations, writing
+    queries, and managing data effectively. Demonstrates strong analytical thinking,
+    quick learning ability, and a collaborative mindset. Eager to apply technical skills and
+    contribute to real-world software development projects in a professional
+    environment.</p>
+  </section>
+
+  <section id="skills">
+  <h2>Technical Skills</h2>
+  <div class="skills-container">
+    <div class="skill">
+      <div class="skill-name">HTML5</div>
+      <div class="skill-bar"><div class="skill-bar-fill" data-width="95%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">CSS3</div>
+      <div class="skill-bar"><div class="skill-bar-fill" data-width="90%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">Bootstrap</div>
+      <div class="skill-bar"><div class="skill-bar-fill" data-width="85%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">JavaScript / jQuery</div>
+      <div class="skill-bar"><div class="skill-bar-fill" data-width="80%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">C# / ASP.NET Core MVC</div>
+      <div class="skill-bar"><div class="skill-bar-fill" data-width="75%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">SQL / CRUD Operations</div>
+      <div class="skill-bar"><div class="skill-bar-fill" data-width="85%"></div></div>
+    </div>
+  </div>
+</section>
+
+
+ <section id="projects">
+  <h2>Projects</h2>
+  <div class="projects-container">
+    <div class="project-card">
+      <h3>User Management System</h3>
+      <p>Web application featuring user registration with client-side validation, CRUD operations using SQL, and responsive UI using HTML, CSS, Bootstrap, and jQuery.</p>
+    </div>
+  </div>
+</section>
+
+ <section id="education">
+  <h2>Education & Certifications</h2>
+  <div class="card-container">
+    <div class="card">
+      <h3>B.Sc Computer Science</h3>
+      <p>Government Arts College, Karur | 67% (2025)</p>
+    </div>
+    <div class="card">
+      <h3>St. Joseph Higher Secondary School</h3>
+      <p>10th Grade: 73% (2020) | 12th Grade: 61% (2022)</p>
+    </div>
+    <div class="card">
+      <h3>Certification</h3>
+      <p>Oracle Cloud Infrastructure 2023 Certified Foundations Associate</p>
+    </div>
+  </div>
+</section>
+
+  <section id="strengths">
+  <h2>Strengths</h2>
+  <div class="card-container">
+    <div class="card">Analytical Thinking</div>
+    <div class="card">Quick Learner</div>
+    <div class="card">Team Collaboration</div>
+    <div class="card">Self-Motivated</div>
+  </div>
+</section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:periyasammy05@gmail.com">periyasammy05@gmail.com</a></p>
+    <p>Phone: <a href="tel:+916383461363">+91 63834 61363</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/periyasamy-m-750b642a3/" target="_blank">linkedin.com/in/periyasamy-m-750b642a3/</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Periyasamy M. All rights reserved.</p>
+</footer>
+
+<script>
+  // Dark Mode Toggle
+  const toggleBtn = document.getElementById('dark-mode-toggle');
+  const body = document.body;
+  toggleBtn.addEventListener('click', () => {
+    body.classList.toggle('dark');
+    toggleBtn.textContent = body.classList.contains('dark') ? '☀️ Light Mode' : '🌙 Dark Mode';
+  });
+
+  // Scroll Animation
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.2 });
+
+  sections.forEach(section => observer.observe(section));
+
+  // Animated Skill Bars
+  const skills = document.querySelectorAll('.skill-bar-fill');
+  const skillObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const width = entry.target.getAttribute('data-width');
+        entry.target.style.width = width;
+      }
+    });
+  }, { threshold: 0.5 });
+
+  skills.forEach(skill => skillObserver.observe(skill));
+
+  // Scroll spy for active nav link
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let fromTop = window.scrollY + 100;
+    navLinks.forEach(link => {
+      let section = document.querySelector(link.hash);
+      if (section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
